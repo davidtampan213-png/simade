@@ -56,44 +56,15 @@ $spacer: 1rem;
 }
 
 // Layout background: foto kampus samar di body (page mode mahasiswa/dosen)
-body.layout-mahasiswa,
-body.layout-dosen {
-  position: relative;
+body {
   background-color: #f4f7f5;
 }
 
-// Foto latar sangat samar di seluruh halaman (kecuali area konten utama)
-body.layout-mahasiswa::before,
-body.layout-dosen::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: url('/images/bg-login.jpg') center / cover no-repeat;
-  opacity: 0.10; /* sangat samar seperti screenshot */
-  pointer-events: none;
-  z-index: 0;
-}
-
-// Sidebar terang dengan foto kampus yang sangat samar; seluruh konten selalu di atas foto.
+// Sidebar terang
 .app-sidebar {
-  position: relative;
   background-color: #fff !important;
   color: #1f2937;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url('/images/bg-login.jpg') center / cover no-repeat;
-    opacity: 0.08;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  > * {
-    position: relative;
-    z-index: 1;
-  }
+  border-right: 1px solid #e5e7eb;
 
   .nav-link {
     color: #1f2937 !important;
@@ -158,12 +129,7 @@ body.layout-dosen::before {
   }
 }
 
-// Mobile responsive: hilangkan foto di offcanvas agar tidak mengganggu
-@media (max-width: 767.98px) {
-  .app-sidebar::before {
-    opacity: 0.05; /* lebih samar lagi saat mobile */
-  }
-}
+
 
 // Navbar
 .app-header {
@@ -513,4 +479,150 @@ body.layout-dosen::before {
   .app-main {
     margin-left: 0 !important;
   }
+}
+
+// Unified Dashboard styles
+.dashboard-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 1.5rem;
+}
+.dashboard-heading h1 { font-size: 1.75rem; font-weight: 700; color: #111827; margin: 0; }
+.dashboard-heading p { color: #6b7280; margin: 0; }
+.dashboard-scope { display: inline-flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; }
+.dashboard-scope a { padding: 0.5rem 1rem; text-decoration: none; color: #374151; font-weight: 500; white-space: nowrap; transition: all 150ms ease; border-left: 1px solid #d1d5db; }
+.dashboard-scope a:first-child { border-left: none; }
+.dashboard-scope a:hover { background: #f3f4f6; color: #059669; }
+.dashboard-scope a.is-active { background: #059669; color: #fff; }
+.dashboard-section { background: transparent; }
+.dashboard-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.dashboard-section-head h2 { font-size: 1.25rem; font-weight: 600; color: #111827; margin: 0; }
+.dashboard-section-head p { margin: 0; }
+.chart-card { border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.chart-card .card-header { border-bottom: 1px solid #f3f4f6; }
+.chart-card .card-title { font-size: 1rem; font-weight: 600; color: #1f2937; }
+.chart-card .card-body { padding: 1rem; }
+.dashboard-empty { text-align: center; padding: 4rem 2rem; color: #6b7280; }
+.dashboard-empty h2 { font-size: 1.25rem; font-weight: 600; color: #111827; margin-bottom: 0.5rem; }
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #059669;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.sidebar-brand strong { display: block; font-size: 1.1rem; color: #111827; }
+.sidebar-brand small { display: block; font-size: 0.7rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.sidebar-menu { padding-top: 0.5rem; }
+.nav-link {
+  color: #374151 !important;
+  font-weight: 500;
+  border-radius: 6px;
+  margin: 2px 0;
+  padding: 0.625rem 0.875rem;
+  transition: background 150ms ease, color 150ms ease;
+}
+.nav-link i { color: #059669 !important; width: 1.25rem; text-align: center; }
+.nav-link:hover { background: #ecfdf5; color: #059669 !important; }
+.nav-link.active { background: #059669 !important; color: #fff !important; }
+.nav-link.active i { color: #fff !important; }
+
+.nav-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.625rem 0.875rem;
+  color: #374151;
+  font-weight: 500;
+  border-radius: 6px;
+  margin: 2px 0;
+  text-align: left;
+}
+.nav-group-toggle:hover { background: #ecfdf5; color: #059669; }
+.nav-group-toggle:focus { outline: 2px solid #059669; outline-offset: 2px; }
+.nav-group-toggle i { color: #059669; }
+.group-chevron { transition: transform 150ms ease; font-size: 0.75rem; }
+.nav-group-toggle[aria-expanded="true"] .group-chevron { transform: rotate(180deg); }
+.nav-group-list { padding: 0.25rem 0 0.5rem 2.5rem; margin: 0; list-style: none; }
+.nav-group-list.is-collapsed { display: none; }
+.nav-group-list .nav-link { padding: 0.5rem 0.875rem; font-size: 0.9rem; font-weight: 400; margin: 1px 0; }
+.nav-group-list .nav-link.active { background: #d1fae5; color: #059669 !important; }
+.nav-group-list .nav-link.active i { color: #059669 !important; }
+
+.sidebar-account {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.account-initial {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #059669;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.sidebar-account strong { display: block; font-size: 0.9rem; color: #111827; }
+.sidebar-account small { display: block; font-size: 0.75rem; color: #6b7280; }
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 1030;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+.sidebar-overlay.is-visible { opacity: 1; visibility: visible; }
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    width: 280px;
+    max-width: 85vw;
+    transform: translateX(-100%);
+    box-shadow: 0 0 20px rgba(0,0,0,.15);
+  }
+  .app-sidebar.show,
+  body.drawer-open .app-sidebar { transform: translateX(0); }
+  .sidebar-overlay.is-visible { opacity: 1; visibility: visible; }
 }

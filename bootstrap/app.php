@@ -12,11 +12,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectTo(
-            users: '/pilih-role'
+            users: '/dashboard'
         );
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
             'active_role' => \App\Http\Middleware\CheckActiveRole::class,
+            'capability' => \App\Http\Middleware\CapabilityMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

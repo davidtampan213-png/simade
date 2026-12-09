@@ -36,18 +36,19 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        // Role selalu 'dosen' — admin hanya dibuat via seeder/manual
+        // New registrations are deliberate dosen-only capability accounts.
         $user = User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password),
-            'role'     => 'dosen',
+            'name'         => $request->name,
+            'email'        => $request->email,
+            'password'     => Hash::make($request->password),
+            'role'         => 'dosen',
+            'access_roles' => ['dosen'],
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('pilih-role', absolute: false));
+        return redirect(route('dashboard', absolute: false));
     }
 }

@@ -23,6 +23,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'access_roles',
     ];
 
     /**
@@ -45,6 +46,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'access_roles' => 'array',
         ];
     }
 
@@ -56,5 +58,26 @@ class User extends Authenticatable
     public function isDosen()
     {
         return $this->role === 'dosen';
+    }
+
+    public function hasAccess(string $capability): bool
+    {
+        return in_array($capability, $this->allowedCapabilities(), true);
+    }
+
+    /**
+     * Return only recognised, database-backed domain capabilities.
+     * Invalid, malformed, or missing data fails closed.
+     */
+    public function allowedCapabilities(): array
+    {
+        $roles = $this->access_roles ?? [];
+        $allowed = ['mahasiswa', 'dosen'];
+
+        if (!is_array($roles)) {
+            return [];
+        }
+
+        return array_values(array_intersect($allowed, $roles));
     }
 }

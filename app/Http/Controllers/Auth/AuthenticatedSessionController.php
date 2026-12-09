@@ -28,7 +28,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('pilih-role'))->with('success', 'Login berhasil! Silakan pilih role Anda.');
+        return redirect()->intended('/dashboard')->with('success', 'Login berhasil!');
     }
 
     /**
