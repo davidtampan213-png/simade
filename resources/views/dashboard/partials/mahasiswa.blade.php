@@ -12,7 +12,7 @@
             <h2>Mahasiswa</h2>
             <p class="text-muted small">Tahun: {{ $taLbl }} • {{ $smLbl }}</p>
         </div>
-        <form method="GET" action="{{ route('dashboard.index') }}" class="row g-2 align-items-end" aria-label="Filter data mahasiswa">
+        <form method="GET" action="{{ route('dashboard') }}" class="row g-2 align-items-end" aria-label="Filter data mahasiswa">
             <input type="hidden" name="scope" value="mahasiswa">
             <div class="col-auto">
                 <label for="ta-mhs" class="visually-hidden">Tahun akademik</label>
